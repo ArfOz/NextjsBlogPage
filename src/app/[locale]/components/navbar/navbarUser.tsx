@@ -11,13 +11,11 @@ import {
     FaLinkedin,
     FaGithub,
     FaMedium,
-    FaEye,
     FaHome,
     FaSun,
     FaMoon,
 } from 'react-icons/fa'
 import { LanguageSwitcher } from '../languageChanger/languageChanger'
-import { ViewCounter } from '../viewCounter/viewCounter'
 import { Navigate } from '../types'
 import { useTranslations } from 'next-intl'
 
@@ -105,11 +103,6 @@ export function NavbarComp({ lang }: { lang: string }) {
                                         <ThemeToggle />
                                     </div>
 
-                                    <div className="mx-auto flex flex-row justify-around items-center space-x-2 text-zinc-700 dark:text-zinc-200">
-                                        <FaEye />
-                                        <ViewCounter lang={lang} />
-                                    </div>
-
                                     <div className="border-l border-gray-200 pl-4">
                                         <LanguageSwitcher lang={lang} />
                                     </div>
@@ -175,10 +168,6 @@ export function NavbarComp({ lang }: { lang: string }) {
                             ))}
                             <div className="flex flex:col py-2 min-[400px]:px-4 max-[400px]:px-2 space-x-4 justify-center items-center border-t border-gray-200">
                                 <ThemeToggle />
-                                <div className="prose prose-xl mx-auto flex flex-row justify-around items-center space-x-2 text-gray-600">
-                                    <FaEye />
-                                    <ViewCounter lang={lang} />
-                                </div>
                                 <LanguageSwitcher lang={lang} />
                             </div>
                         </div>
