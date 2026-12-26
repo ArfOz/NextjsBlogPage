@@ -100,7 +100,56 @@
         "broken clouds: 51-84%": "broken clouds: 51-84%",
         "overcast clouds: 85-100%": "overcast clouds: 85-100%"
     },
+    "projects": {
+        "title": "PROJETS",
+        "subtitle": "Des produits que j'ai conçus, développés et mis en ligne de A à Z.",
+        "visit": "Visiter le site",
+        "app_store": "App Store",
+        "google_play": "Google Play",
+        "highlights_title": "Points clés",
+        "tech_title": "Technologies utilisées",
+        "items": [
+            {
+                "name": "HelvetFarm",
+                "tagline": "Découvrez plus de 3500 fermes en Suisse",
+                "description": "Une plateforme web et mobile qui relie les consommateurs aux fermes locales, boutiques à la ferme et producteurs de toute la Suisse. Les visiteurs explorent les fermes sur une carte interactive et consultent les produits, horaires et coordonnées, tandis que les exploitants peuvent demander un accès et gérer leur propre fiche. Le tout repose sur un monorepo pnpm : sites Next.js 15 (vitrine + admin), API NestJS avec PostgreSQL et Prisma, et application mobile React Native (Expo).",
+                "highlights": [
+                    "Plus de 3500 fermes et producteurs dans les 26 cantons",
+                    "Découverte des fermes et boutiques sur une carte interactive",
+                    "Disponible en anglais, français, allemand et italien",
+                    "Applications iOS et Android développées avec React Native (Expo) + un espace de gestion pour les exploitants"
+                ],
+                "technologies": ["Nextjs", "Nestjs", "Typescript", "TailwindCSS", "Postgresql", "Prisma", "ReactNative", "Expo", "Leaflet", "Sentry", "PM2", "pnpm", "Docker", "Github"],
+                "image": "/images/projects/helvetfarm-logo.png",
+                "links": {
+                    "website": "https://helvetfarm.com",
+                    "appStore": "https://apps.apple.com/ch/app/helvetfarm-swiss-farm-finder/id6796849521",
+                    "googlePlay": "https://play.google.com/store/apps/details?id=com.helvetfarm.app"
+                }
+            }
+        ]
+    },
     "experience": [
+        {
+            "icon": "workIcon",
+            "company": "HelvetFarm",
+            "title": "Fondateur & Développeur Full Stack",
+            "years": "2026 - Aujourd'hui",
+            "technologies": [
+                "Nestjs",
+                "Nextjs",
+                "Typescript",
+                "TailwindCSS",
+                "Postgresql",
+                "ReactNative",
+                "Leaflet",
+                "Sentry",
+                "PM2",
+                "pnpm",
+                "Docker",
+                "Github"
+            ]
+        },
         {
             "icon": "workIcon",
             "company": "Association Mon Eco Pote - My Eco Best Friend",

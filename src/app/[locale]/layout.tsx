@@ -22,6 +22,10 @@ export async function generateMetadata(
     return t
 }
 
+// Applied before paint: dark mode is the default unless the visitor explicitly
+// chose light mode (stored in localStorage by the ThemeToggle).
+const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');var dark=t?t==='dark':true;var el=document.documentElement;el.classList.toggle('dark',dark);el.style.colorScheme=dark?'dark':'light';}catch(e){document.documentElement.classList.add('dark');}})();`
+
 export default async function LocaleLayout({
     children,
     params,
@@ -36,8 +40,9 @@ export default async function LocaleLayout({
     setRequestLocale(locale)
 
     return (
-        <html className="h-full" lang={locale}>
+        <html className="h-full" lang={locale} suppressHydrationWarning>
             <body className="w-full h-full overflow-x-hidden">
+                <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
                 <NextIntlClientProvider>
                     <Navbar lang={locale} />
                     {children}

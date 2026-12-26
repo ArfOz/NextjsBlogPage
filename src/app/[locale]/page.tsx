@@ -1,5 +1,5 @@
 import { AboutComponent } from './components/about'
-import { DictionaryType, Experience, Technologies } from './components'
+import { DictionaryType, Experience, Projects, Technologies } from './components'
 import { setRequestLocale } from 'next-intl/server'
 import { Locale, useTranslations } from 'next-intl'
 import { use } from 'react'
@@ -31,7 +31,11 @@ export default function Page({ params }: PageProps<'/[locale]'>) {
                         }
                     />
                 </section>
-                Experience Section
+                <section className="p-4 md:p-8 lg:p-12 text-gray-900 dark:text-gray-100">
+                    <Projects
+                        projects={t.raw('projects') as DictionaryType['projects']}
+                    />
+                </section>
                 <section className="p-4 md:p-8 lg:p-12 text-gray-900 dark:text-gray-100">
                     <Experience
                         experience={

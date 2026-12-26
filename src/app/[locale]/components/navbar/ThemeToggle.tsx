@@ -2,17 +2,20 @@
 import React from 'react'
 import { FaSun, FaMoon } from 'react-icons/fa'
 
+const STORAGE_KEY = 'theme'
+
 export default function ThemeToggle() {
-    const [isDark, setIsDark] = React.useState(false)
+    const [isDark, setIsDark] = React.useState(true)
     const [mounted, setMounted] = React.useState(false)
 
     React.useEffect(() => {
         setMounted(true)
-        setIsDark(document.documentElement.classList.contains('dark'))
+        const root = document.documentElement
+        setIsDark(root.classList.contains('dark'))
         const observer = new MutationObserver(() => {
-            setIsDark(document.documentElement.classList.contains('dark'))
+            setIsDark(root.classList.contains('dark'))
         })
-        observer.observe(document.documentElement, {
+        observer.observe(root, {
             attributes: true,
             attributeFilter: ['class'],
         })
@@ -20,13 +23,17 @@ export default function ThemeToggle() {
     }, [])
 
     const toggleTheme = () => {
-        if (document.documentElement.classList.contains('dark')) {
-            document.documentElement.classList.remove('dark')
-            setIsDark(false)
-        } else {
-            document.documentElement.classList.add('dark')
-            setIsDark(true)
+        const root = document.documentElement
+        const nextDark = !root.classList.contains('dark')
+
+        root.classList.toggle('dark', nextDark)
+        root.style.colorScheme = nextDark ? 'dark' : 'light'
+        try {
+            localStorage.setItem(STORAGE_KEY, nextDark ? 'dark' : 'light')
+        } catch {
+            // localStorage may be unavailable (private mode, blocked storage)
         }
+        setIsDark(nextDark)
     }
 
     // Prevent hydration mismatch by not rendering until mounted
@@ -41,7 +48,7 @@ export default function ThemeToggle() {
     return (
         <button
             onClick={toggleTheme}
-            aria-label={isDark ? 'Gündüz moduna geç' : 'Gece moduna geç'}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
         >
             {isDark ? (
                 <FaSun size={22} color="#FFD700" />

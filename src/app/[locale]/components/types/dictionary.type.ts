@@ -30,6 +30,16 @@ export interface DictionaryType {
         working_history: string
     }
     experience: Experience[]
+    projects: {
+        title: string
+        subtitle: string
+        visit: string
+        app_store: string
+        google_play: string
+        highlights_title: string
+        tech_title: string
+        items: Project[]
+    }
     technologies: {
         title: string
         answer: string
@@ -50,4 +60,18 @@ type Experience = {
     title: string
     years: string
     technologies?: string[]
+}
+
+export type Project = {
+    name: string
+    tagline: string
+    description: string
+    highlights: string[]
+    technologies: string[]
+    image: string
+    links: {
+        website: string
+        appStore?: string
+        googlePlay?: string
+    }
 }

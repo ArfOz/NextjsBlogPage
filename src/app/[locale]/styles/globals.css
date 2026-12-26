@@ -56,8 +56,12 @@
             background 0.3s,
             color 0.3s;
     }
+    html.dark {
+        background-color: #18181b;
+        color: #f4f4f5;
+    }
     body {
-        @apply min-h-screen bg-white text-zinc-900 antialiased;
+        @apply min-h-screen bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 antialiased;
         transition:
             background 0.3s,
             color 0.3s;
@@ -123,16 +127,14 @@
     }
 }
 
-@media (prefers-color-scheme: dark) {
-    html {
-        background-color: #18181b;
-        color: #f4f4f5;
-    }
-    body {
-        @apply bg-zinc-900 text-zinc-100;
-    }
-    ::selection {
-        background: #334155;
-        color: #f4f4f5;
-    }
+/* Dark mode is applied through the `dark` class on <html> (default, see the theme
+   init script in [locale]/layout.tsx), so an explicit light choice is not
+   overridden by the OS colour-scheme preference. */
+html.dark ::selection {
+    background: #334155;
+    color: #f4f4f5;
 }
+html.dark a:hover {
+    color: #93c5fd;
+}
+
